@@ -23,7 +23,7 @@ esac
 
 rsync -a $SOURCEDIR/ src/
 pushd src
-  sed -i.deleteme "s/RAPIDJSON_INCLUDE_DIRS/RapidJSON_INCLUDE_DIRS/g" cmake/ExternalLibs.cmake
+  git submodule update --init --recursive
 popd
 
 cmake src                                   \
